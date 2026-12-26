@@ -1,0 +1,57 @@
+/* Grenze is served from this site, so no visitor data goes to a font provider. */
+@font-face { font-family: Grenze; font-weight: 400; font-display: swap; src: url(fonts/grenze-latin-400-normal.woff2) format("woff2"); }
+@font-face { font-family: Grenze; font-weight: 600; font-display: swap; src: url(fonts/grenze-latin-600-normal.woff2) format("woff2"); }
+
+:root {
+  /* Colours taken from the crest */
+  --paper: #ffffff;
+  --ink: #161616;
+  --red: #b02f2b;
+  --green: #6aa75b;
+  --blue: #1d74bb;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.4rem/1.4 Grenze, Georgia, serif;
+}
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+canvas { display: block; image-rendering: pixelated; }
+
+header {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding: 1rem clamp(1.25rem, 5vw, 4rem);
+}
+.mark { display: block; }
+.mark img { display: block; width: auto; height: clamp(84px, 13vw, 120px); }
+nav { display: flex; gap: clamp(1rem, 4vw, 2.25rem); }
+nav a { padding: .35rem 0; text-decoration: none; border-bottom: 3px solid transparent; }
+nav a:hover { border-color: var(--green); }
+nav a[aria-current] { border-color: var(--red); }
+
+main { flex: 1; padding: 0 clamp(1.25rem, 5vw, 4rem) 3rem; }
+h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; font-size: clamp(3.4rem, 15vw, 8rem); }
+
+.home { display: grid; gap: 1.5rem; align-content: start; padding-top: 1rem; }
+.home h1 { font-size: clamp(3.2rem, 14.5vw, 5.2rem); }
+.pile { margin: 0; justify-self: center; width: min(100%, 36rem); }
+.pile canvas { width: 100%; aspect-ratio: 1; cursor: pointer; touch-action: manipulation; }
+.pile figcaption { text-align: center; font-size: 1.15rem; }
+@media (min-width: 52rem) {
+  .home { grid-template-columns: 1fr minmax(0, min(50vw, 68svh)); align-items: center; align-content: center; padding-top: 0; }
+  .home h1 { font-size: clamp(4rem, 7.6vw, 8.5rem); }
+  .pile { width: 100%; }
+}
+
+.page { padding-top: clamp(1.5rem, 6vh, 4rem); }
+.founders { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.25rem 3rem; }
+.founders li { display: flex; align-items: center; gap: 1.1rem; font-size: clamp(1.6rem, 6vw, 2.3rem); line-height: 1.05; }
+.founders canvas { flex: none; width: 54px; height: 54px; }
+@media (min-width: 52rem) { .founders { grid-template-columns: repeat(2, max-content); gap: 1.75rem 6rem; } }
+.page p { margin: 2rem 0 0; font-size: 1.7rem; max-width: 26em; }

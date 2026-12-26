@@ -3,229 +3,27 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffffff">
 <title>Neuburg Institute for Complex Systems (NICS)</title>
-<meta name="description" content="A non-profit association for research on complex systems, based in Neuburg am Inn, Germany.">
-<style>
-  :root {
-    --paper: #f2f7f5;
-    --ink: #10302f;
-    --deep: #0d4a48;
-    --river: #a5d2c5;
-    --quiet: #46625f;
-  }
-  * { box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    background: var(--paper);
-    color: var(--ink);
-    font: 1.125rem/1.6 Charter, "Iowan Old Style", "Palatino Linotype", Palatino, "Noto Serif", Georgia, serif;
-  }
-  a { color: var(--deep); text-underline-offset: .18em; }
-  :focus-visible { outline: 3px solid var(--deep); outline-offset: 3px; }
-
-  .wrap { max-width: 68rem; margin: 0 auto; padding: 0 1.25rem; }
-
-  .top { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; justify-content: space-between; padding-top: 1.1rem; padding-bottom: 1.1rem; }
-  .top strong { font-size: 1.25rem; }
-  .top nav { display: flex; flex-wrap: wrap; gap: 0 1.25rem; }
-  .top nav a { padding: .3rem 0; }
-
-  #lattice { display: block; width: 100%; height: 42vh; min-height: 240px; max-height: 440px; background: var(--deep); image-rendering: pixelated; }
-
-  .control { display: flex; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; padding-top: .8rem; font-size: 1rem; color: var(--quiet); }
-  .control input { width: 13rem; height: 2rem; accent-color: var(--deep); }
-  .control p { margin: 0; flex: 1 1 20rem; }
-
-  h1 { font-size: clamp(2.2rem, 7vw, 4.4rem); line-height: 1.05; font-weight: 600; letter-spacing: -.02em; max-width: 14ch; margin: 2.75rem 0 1.25rem; }
-  .lead { font-size: clamp(1.25rem, 2.6vw, 1.5rem); line-height: 1.45; max-width: 36em; margin: 0 0 4rem; }
-
-  .row { display: grid; gap: .5rem 3rem; padding-top: 1.75rem; padding-bottom: 2.5rem; border-top: 1px solid var(--river); }
-  h2 { font-size: 1.6rem; line-height: 1.2; font-weight: 600; margin: 0; }
-  h3 { font-size: 1.125rem; margin: 1.5rem 0 .25rem; }
-  .row p { margin: 0 0 1rem; max-width: 38em; }
-  .row ul { margin: 0 0 1rem; padding-left: 1.1rem; max-width: 38em; }
-  .row li { margin-bottom: .5rem; }
-  @media (min-width: 48rem) { .row { grid-template-columns: 15rem 1fr; } }
-
-  .legal { background: #e2ece8; margin-top: 2rem; padding: 1rem 0 2rem; font-size: 1rem; }
-  .legal .row:first-child { border-top: 0; }
-  .legal .row { border-color: #bcd3cb; }
-
-  /* Text still to be filled in. Remove the <mark> tags when done. */
-  mark { background: #ffe08a; color: #10302f; padding: 0 .2em; }
-
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
-</style>
+<link rel="icon" href="favicon.png">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
-
-<header class="wrap top">
-  <strong>NICS</strong>
+<header>
+  <a class="mark" href="index.html" aria-label="NICS home"><img src="logo.png" width="399" height="480" alt=""></a>
   <nav aria-label="Main">
-    <a href="#research">Research</a>
-    <a href="#activities">Activities</a>
-    <a href="#contact">Contact</a>
+    <a href="index.html" aria-current="page">Home</a>
+    <a href="founders.html">Founders</a>
+    <a href="contact.html">Contact us</a>
   </nav>
 </header>
-
-<main>
-  <canvas id="lattice" role="img" aria-label="Live simulation of the two-dimensional Ising model"></canvas>
-  <div class="wrap control">
-    <label for="temp">Temperature</label>
-    <input id="temp" type="range" min="1.5" max="3.5" step="0.01" value="2.27">
-    <p id="state" aria-live="polite">Near the critical point: clusters of every size.</p>
-  </div>
-
-  <div class="wrap">
-    <h1>Neuburg Institute for Complex Systems</h1>
-    <p class="lead">We are a scientific association based in Neuburg am Inn, Germany. We bring researchers together in small groups to work on problems that cross the borders between disciplines.</p>
-
-    <section class="row" id="research">
-      <h2>Research</h2>
-      <div>
-        <p>Our purpose is to support science and research, in particular:</p>
-        <ul>
-          <li>Theoretical physics of complex systems</li>
-          <li>Biological physics</li>
-          <li>Physical chemistry</li>
-          <li>Food science</li>
-          <li>Philosophy of science</li>
-        </ul>
-        <p>We are scientifically independent. Funders, members, public authorities and companies have no undue influence on our results.</p>
-      </div>
-    </section>
-
-    <section class="row" id="activities">
-      <h2>Activities</h2>
-      <div>
-        <ul>
-          <li>Small research retreats, working meetings, seminars and reading groups</li>
-          <li>Collaboration between researchers, with a focus on early-career scientists, doctoral candidates and visitors</li>
-          <li>Papers, preprints, lecture notes, software and data, made accessible to the public</li>
-          <li>Joint events with universities and public research institutions</li>
-        </ul>
-        <p>Where funds allow, we help participants with travel and accommodation costs for our own events.</p>
-      </div>
-    </section>
-
-    <section class="row" id="contact">
-      <h2>Contact</h2>
-      <div>
-        <p>To take part in an event, suggest a collaboration or ask about membership, write to <mark>[contact email]</mark>.</p>
-      </div>
-    </section>
-  </div>
+<main class="home">
+  <h1>Neuburg Institute for Complex Systems</h1>
+  <figure class="pile">
+    <canvas id="pile" tabindex="0" role="button" aria-label="Sandpile model. Press to drop more grains."></canvas>
+    <figcaption>Tap the sandpile to drop more grains</figcaption>
+  </figure>
 </main>
-
-<footer class="legal" lang="de">
-  <div class="wrap">
-    <section class="row" id="impressum">
-      <h2>Impressum</h2>
-      <div>
-        <p>Angaben gemäß § 5 DDG</p>
-        <p>Neuburg Institute for Complex Systems (NICS)<br>
-        Verein in Gründung<br>
-        <mark>[Straße und Hausnummer]</mark><br>
-        <mark>[PLZ]</mark> Neuburg am Inn, Deutschland</p>
-        <p>Vertreten durch den Vorstand:<br>
-        <mark>[Vorname Name]</mark>, Vorsitz<br>
-        <mark>[Vorname Name]</mark>, stellvertretender Vorsitz<br>
-        <mark>[Vorname Name]</mark>, Kasse</p>
-        <p>E-Mail: <mark>[E-Mail-Adresse]</mark><br>
-        Telefon: <mark>[Telefonnummer]</mark></p>
-        <!-- Nach der Eintragung: "Verein in Gründung" entfernen, "e.V." ergänzen und aktivieren:
-        <p>Registergericht: Amtsgericht [Ort]<br>Registernummer: VR [Nummer]</p>
-        -->
-      </div>
-    </section>
-
-    <section class="row" id="datenschutz">
-      <h2>Datenschutz&shy;erklärung</h2>
-      <div>
-        <h3 style="margin-top:0">Verantwortlich</h3>
-        <p>Verantwortlich für die Datenverarbeitung auf dieser Website ist der im Impressum genannte Verein.</p>
-        <h3>Hosting</h3>
-        <p>Diese Website wird über GitHub Pages bereitgestellt, einen Dienst der GitHub, Inc., USA. Beim Aufruf der Website verarbeitet GitHub technisch notwendige Daten, insbesondere die IP-Adresse, auch zu Sicherheitszwecken. Dabei können Daten in die USA übermittelt werden. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; unser berechtigtes Interesse ist der sichere Betrieb der Website. Weitere Informationen: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
-        <h3>Cookies und Analyse</h3>
-        <p>Wir setzen selbst keine Cookies, keine Analysedienste und keine extern geladenen Schriften ein.</p>
-        <h3>Kontakt per E-Mail</h3>
-        <p>Wenn Sie uns schreiben, verarbeiten wir Ihre Angaben, um Ihre Anfrage zu beantworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Wir löschen sie, sobald sie nicht mehr benötigt werden und keine gesetzlichen Aufbewahrungspflichten bestehen.</p>
-        <h3>Ihre Rechte</h3>
-        <p>Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung und Datenübertragbarkeit sowie das Recht, der Verarbeitung zu widersprechen. Außerdem können Sie sich bei einer Datenschutzaufsichtsbehörde beschweren, zum Beispiel beim Bayerischen Landesamt für Datenschutzaufsicht.</p>
-      </div>
-    </section>
-  </div>
-</footer>
-
-<script>
-// Two-dimensional Ising model (J = k_B = 1), heat-bath updates, periodic boundaries.
-(function () {
-  const canvas = document.getElementById('lattice');
-  const ctx = canvas.getContext('2d');
-  const slider = document.getElementById('temp');
-  const label = document.getElementById('state');
-  const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const CELL = 5;
-  const UP = [165, 210, 197], DOWN = [13, 74, 72];
-  let W, H, s, img, p = [], visible = true, last = 0;
-
-  function setTemperature() {
-    const T = +slider.value;
-    // p[(h + 4) / 2] = probability of spin up when the neighbours sum to h
-    for (let k = 0; k < 5; k++) p[k] = 1 / (1 + Math.exp(-2 * (2 * k - 4) / T));
-    const text = T < 2.15 ? 'Below the critical point: large ordered domains.'
-      : T > 2.45 ? 'Above the critical point: disorder.'
-      : 'Near the critical point: clusters of every size.';
-    if (label.textContent !== text) label.textContent = text;
-  }
-
-  function sweep(n) {
-    for (let t = n * W * H; t > 0; t--) {
-      const x = Math.random() * W | 0, y = Math.random() * H | 0;
-      const h = s[y * W + (x + 1) % W] + s[y * W + (x + W - 1) % W]
-              + s[((y + 1) % H) * W + x] + s[((y + H - 1) % H) * W + x];
-      s[y * W + x] = Math.random() < p[(h + 4) / 2] ? 1 : -1;
-    }
-  }
-
-  function draw() {
-    for (let i = 0; i < s.length; i++) {
-      const c = s[i] > 0 ? UP : DOWN;
-      img.data[4 * i] = c[0]; img.data[4 * i + 1] = c[1];
-      img.data[4 * i + 2] = c[2]; img.data[4 * i + 3] = 255;
-    }
-    ctx.putImageData(img, 0, 0);
-  }
-
-  function resize() {
-    const w = Math.max(20, Math.round(canvas.clientWidth / CELL));
-    const h = Math.max(20, Math.round(canvas.clientHeight / CELL));
-    if (w === W && Math.abs(h - H) < 20) return; // ignore mobile address-bar changes
-    W = canvas.width = w; H = canvas.height = h;
-    s = new Int8Array(W * H).map(() => Math.random() < 0.5 ? 1 : -1);
-    img = ctx.createImageData(W, H);
-    sweep(120);
-    draw();
-  }
-
-  function frame(now) {
-    if (visible && now - last > 60) { last = now; sweep(1); draw(); }
-    requestAnimationFrame(frame);
-  }
-
-  setTemperature();
-  resize();
-  addEventListener('resize', resize);
-  slider.addEventListener('input', () => {
-    setTemperature();
-    if (still) { sweep(40); draw(); }
-  });
-  if (!still) {
-    new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(canvas);
-    requestAnimationFrame(frame);
-  }
-})();
-</script>
+<script src="sandpile.js"></script>
 </body>
 </html>
