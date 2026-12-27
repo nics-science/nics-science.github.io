@@ -9,8 +9,7 @@
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <a class="mark" href="index.html" aria-label="NICS home"><img src="logo.png" width="399" height="480" alt=""></a>
+<header class="bare">
   <nav aria-label="Main">
     <a href="index.html" aria-current="page">Home</a>
     <a href="founders.html">Founders</a>
@@ -19,10 +18,7 @@
 </header>
 <main class="home">
   <h1>Neuburg Institute for Complex Systems</h1>
-  <figure class="pile">
-    <canvas id="pile" tabindex="0" role="button" aria-label="Sandpile model. Press to drop more grains."></canvas>
-    <figcaption>Tap the sandpile to drop more grains</figcaption>
-  </figure>
+  <img class="crest" src="crest.webp" width="915" height="1100" alt="Crest of the institute: a scientist and a red griffin on a shield">
   <section class="video">
     <h2>Ig Nobel Prize interview: cacio e pepe</h2>
     <div class="player">
@@ -31,7 +27,6 @@
     <p>By Science Diplomacy Grid. Playing the video loads it from YouTube (Google), which then receives your IP address and may set cookies.</p>
   </section>
 </main>
-<script src="sandpile.js"></script>
 <script src="video.js"></script>
 </body>
 </html>
