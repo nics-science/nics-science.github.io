@@ -49,6 +49,18 @@ h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; fon
   .pile { width: 100%; }
 }
 
+/* Video on the home page */
+.video { margin-top: 2.5rem; width: 100%; max-width: 60rem; justify-self: center; }
+.video h2 { margin: 0 0 1rem; font-weight: 600; line-height: 1.05; font-size: clamp(1.9rem, 6vw, 2.8rem); }
+.player { aspect-ratio: 16 / 9; background: var(--red); }
+.player a, .player iframe { display: flex; width: 100%; height: 100%; border: 0; }
+.player a { align-items: center; justify-content: center; text-decoration: none; color: #fff; }
+.player span { display: flex; align-items: center; gap: .6em; font-weight: 600; font-size: clamp(1.7rem, 5vw, 2.5rem); }
+.player span::before { content: ""; border-style: solid; border-width: .55em 0 .55em .95em; border-color: transparent transparent transparent currentColor; }
+.player a:hover { background: var(--ink); }
+.video p { margin: .75rem 0 0; font-size: 1.15rem; max-width: 40em; }
+@media (min-width: 52rem) { .video { grid-column: 1 / -1; margin-top: 4rem; } }
+
 .page { padding-top: clamp(1.5rem, 6vh, 4rem); }
 .founders { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.25rem 3rem; }
 .founders li { display: flex; align-items: center; gap: 1.1rem; font-size: clamp(1.6rem, 6vw, 2.3rem); line-height: 1.05; }
