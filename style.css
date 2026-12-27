@@ -61,7 +61,10 @@ h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; fon
 
 .page { padding-top: clamp(1.5rem, 6vh, 4rem); }
 .people { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; max-width: 72rem; }
-.people h2 { margin: .75rem 0 .2rem; font-size: clamp(1.4rem, 5vw, 1.75rem); font-weight: 600; line-height: 1.1; }
+.people h3 { margin: .75rem 0 .2rem; font-size: clamp(1.4rem, 5vw, 1.75rem); font-weight: 600; line-height: 1.1; }
+.page .people p { margin: 0 0 .2rem; font-size: 1.3rem; }
+.sub { margin: 4rem 0 0; font-size: clamp(2.1rem, 8vw, 3.2rem); font-weight: 600; line-height: 1; }
+.sub + .people { margin-top: 1.75rem; }
 .people a { font-size: 1.2rem; text-decoration-color: var(--red); text-underline-offset: .2em; }
 .photo { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--red); color: #fff; font-size: clamp(3rem, 11vw, 4.5rem); font-weight: 600; }
 @media (min-width: 52rem) { .people { grid-template-columns: repeat(4, 1fr); gap: 2.75rem 2rem; } }
