@@ -69,3 +69,10 @@ h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; fon
 .photo { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--red); color: #fff; font-size: clamp(3rem, 11vw, 4.5rem); font-weight: 600; }
 @media (min-width: 52rem) { .people { grid-template-columns: repeat(4, 1fr); gap: 2.75rem 2rem; } }
 .page p { margin: 2rem 0 0; font-size: 1.7rem; max-width: 26em; }
+
+.legal h1 { font-size: clamp(2.6rem, 11vw, 5rem); }
+.legal h2 { margin: 2.25rem 0 0; font-size: 1.7rem; font-weight: 600; line-height: 1.15; }
+.legal p { margin: .75rem 0 0; font-size: 1.3rem; max-width: 38em; }
+
+footer { display: flex; flex-wrap: wrap; gap: 0 1.75rem; margin: 2rem clamp(1.25rem, 5vw, 4rem) 0; padding: 1rem 0 1.5rem; border-top: 3px solid var(--ink); font-size: 1.2rem; }
+footer a { padding: .5rem 0; }
