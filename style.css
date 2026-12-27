@@ -60,7 +60,9 @@ h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; fon
 @media (min-width: 52rem) { .video { grid-column: 1 / -1; margin-top: 4rem; } }
 
 .page { padding-top: clamp(1.5rem, 6vh, 4rem); }
-.founders { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; gap: 1.25rem 3rem; }
-.founders li { display: flex; align-items: center; gap: 1.1rem; font-size: clamp(1.6rem, 6vw, 2.3rem); line-height: 1.05; }
-@media (min-width: 52rem) { .founders { grid-template-columns: repeat(2, max-content); gap: 1.75rem 6rem; } }
+.people { list-style: none; margin: 2.5rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2rem 1.25rem; max-width: 72rem; }
+.people h2 { margin: .75rem 0 .2rem; font-size: clamp(1.4rem, 5vw, 1.75rem); font-weight: 600; line-height: 1.1; }
+.people a { font-size: 1.2rem; text-decoration-color: var(--red); text-underline-offset: .2em; }
+.photo { display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--red); color: #fff; font-size: clamp(3rem, 11vw, 4.5rem); font-weight: 600; }
+@media (min-width: 52rem) { .people { grid-template-columns: repeat(4, 1fr); gap: 2.75rem 2rem; } }
 .page p { margin: 2rem 0 0; font-size: 1.7rem; max-width: 26em; }
