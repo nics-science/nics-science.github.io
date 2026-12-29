@@ -72,12 +72,41 @@ h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; fon
 @media (min-width: 52rem) { .people { grid-template-columns: repeat(4, 1fr); gap: 2.75rem 2rem; } }
 .page p { margin: 2rem 0 0; font-size: 1.7rem; max-width: 26em; }
 
-/* Rows of equal height; --r is each photo's width / height, so nothing is cropped. */
-.gallery { --row: 11rem; list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
-.gallery li { flex: var(--r) 1 calc(var(--r) * var(--row)); max-width: calc(var(--r) * var(--row) * 1.6); }
-.gallery a, .gallery img { display: block; }
-.gallery img { width: 100%; height: auto; }
-@media (min-width: 52rem) { .gallery { --row: 19rem; gap: .9rem; } }
+/* Rows of equal height; --r is each photo's width / height, so nothing is cropped. photos.js evens out the rows. */
+.gallery { --row: 11rem; list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.gallery > li { flex: var(--r) 1 calc(var(--r) * var(--row)); max-width: calc(var(--r) * var(--row) * 1.6); }
+.gallery.even > li { max-width: none; }
+.gallery > li > a { display: block; overflow: hidden; }
+.gallery > li > a img { display: block; width: 100%; height: auto; transition: transform .4s; }
+.gallery > li > a:hover img { transform: scale(1.03); }
+.gallery a[aria-expanded] { outline: 4px solid var(--red); outline-offset: -4px; }
+.gallery a[aria-expanded] img { position: relative; z-index: -1; }
+@media (min-width: 36rem) { .gallery { --row: 14rem; } }
+@media (min-width: 52rem) { .gallery { --row: 19rem; gap: .75rem; } }
+
+/* Large view that slides open under the tapped photo's row */
+.gallery > .viewer { flex: 0 0 100%; display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s ease; scroll-margin: .5rem; }
+.gallery > .viewer.open { grid-template-rows: 1fr; }
+.fold { overflow: hidden; min-height: 0; }
+.frame { position: relative; display: grid; grid-template-rows: min(76svh, 120vw) auto; background: var(--ink); color: #fff; outline: 0; }
+.frame img { width: 100%; height: 100%; object-fit: contain; min-height: 0; }
+.page .frame p { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: .6rem 1rem .75rem; max-width: none; font-size: 1.2rem; line-height: 1.25; }
+.count { white-space: nowrap; }
+.frame button { position: absolute; width: 3rem; height: 3rem; padding: 0; border: 0; background: rgb(22 22 22 / .65); cursor: pointer; }
+.frame button:hover { background: var(--red); }
+.frame button:focus-visible { outline-color: #fff; outline-offset: -4px; }
+.frame button:disabled { display: none; }
+.frame button::before, .close::after { content: ""; position: absolute; }
+.prev, .next { top: calc(min(76svh, 120vw) / 2 - 1.5rem); }
+.prev { left: 0; }
+.next { right: 0; }
+.close { top: 0; right: 0; }
+.prev::before, .next::before { top: 1.1rem; width: .8rem; height: .8rem; border: solid #fff; border-width: 3px 0 0 3px; }
+.prev::before { left: 1.25rem; transform: rotate(-45deg); }
+.next::before { right: 1.25rem; transform: rotate(135deg); }
+.close::before, .close::after { left: .8rem; top: calc(1.5rem - 1.5px); width: 1.4rem; height: 3px; background: #fff; transform: rotate(45deg); }
+.close::after { transform: rotate(-45deg); }
+@media (prefers-reduced-motion: reduce) { .gallery * , .gallery > .viewer { transition: none; } }
 
 .legal h1 { font-size: clamp(2.6rem, 11vw, 5rem); }
 .legal h2 { margin: 2.25rem 0 0; font-size: 1.7rem; font-weight: 600; line-height: 1.15; }
