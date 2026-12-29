@@ -11,6 +11,7 @@ function layout(g) {
   const gap = parseFloat(style.columnGap);
   const target = parseFloat(style.getPropertyValue('--row')) * parseFloat(getComputedStyle(document.documentElement).fontSize);
   const width = g.list.getBoundingClientRect().width;
+  if (!width) return; // folded away; the ResizeObserver runs this again when it opens
   const ratios = g.items.map(li => parseFloat(li.style.getPropertyValue('--r')));
   const best = [{ cost: 0 }];
   for (let end = 1; end <= ratios.length; end++) {
@@ -112,6 +113,13 @@ for (const g of galleries) {
     layout(g);
     if (open?.g === g) place();
   }).observe(g.list);
+  g.list.closest('details').addEventListener('toggle', e => {
+    if (e.target.open || open?.g !== g) return;
+    link().removeAttribute('aria-expanded');
+    open = null;
+    viewer.classList.remove('open');
+    viewer.remove();
+  });
   g.items.forEach((li, i) => li.firstElementChild.addEventListener('click', e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey) return; // let the photo open in a new tab
     e.preventDefault();
