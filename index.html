@@ -12,7 +12,7 @@
 <header class="bare">
   <nav aria-label="Main">
     <a href="index.html" aria-current="page">Home</a>
-    <a href="board.html">Board</a>
+    <a href="members.html">Members</a>
     <a href="photos.html">Photos</a>
     <a href="contact.html">Contact us</a>
   </nav>
@@ -20,6 +20,15 @@
 <main class="home">
   <h1>Neuburg Institute for Complex Systems</h1>
   <img class="crest" src="crest.webp" width="915" height="1100" alt="Crest of the institute: a scientist and a red griffin on a shield">
+  <section class="about" aria-label="About NICS">
+    <div class="languages" role="group" aria-label="Language" hidden>
+      <button type="button" lang="en">English</button>
+      <button type="button" lang="de">Deutsch</button>
+    </div>
+    <div class="about-text">
+      <p>About NICS: <a href="text/home-en.txt">English</a>, <a href="text/home-de.txt" lang="de">Deutsch</a></p>
+    </div>
+  </section>
   <section class="video">
     <h2>Ig Nobel Prize interview: cacio e pepe</h2>
     <div class="player">
@@ -33,5 +42,6 @@
   <a href="datenschutz.html">Datenschutz (privacy)</a>
 </footer>
 <script src="video.js"></script>
+<script src="home.js" type="module"></script>
 </body>
 </html>

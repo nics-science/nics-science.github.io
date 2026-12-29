@@ -49,6 +49,21 @@ h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; fon
   .crest { width: auto; max-width: 100%; height: min(68svh, 40rem); }
 }
 
+/* Text on the home page, from the files in text/ */
+.about { margin-top: 2.5rem; width: 100%; max-width: 60rem; justify-self: center; }
+.languages { display: flex; gap: 1.5rem; margin-bottom: 1.25rem; }
+.languages[hidden] { display: none; }
+.languages button { padding: .35rem 0; border: 0; border-bottom: 3px solid transparent; background: none; color: inherit; font: inherit; cursor: pointer; }
+.languages button:hover { border-color: var(--green); }
+.languages button[aria-pressed="true"] { border-color: var(--red); }
+.about h2 { margin: 2rem 0 0; font-weight: 600; line-height: 1.05; font-size: clamp(1.9rem, 6vw, 2.8rem); }
+.about h2:first-child { margin-top: 0; }
+.about p { margin: 1rem 0 0; max-width: 38em; }
+.about ul { margin: 1rem 0 0; padding-left: 1.2em; max-width: 38em; }
+.about li { margin-top: .4rem; }
+.about li::marker { color: var(--red); }
+@media (min-width: 52rem) { .about { grid-column: 1 / -1; margin-top: 4rem; } }
+
 /* Video on the home page */
 .video { margin-top: 2.5rem; width: 100%; max-width: 60rem; justify-self: center; }
 .video h2 { margin: 0 0 1rem; font-weight: 600; line-height: 1.05; font-size: clamp(1.9rem, 6vw, 2.8rem); }
