@@ -32,6 +32,8 @@ header.bare { justify-content: flex-end; }
 .mark img { display: block; width: auto; height: clamp(84px, 13vw, 120px); }
 nav { display: flex; gap: clamp(1rem, 4vw, 2.25rem); }
 nav a { padding: .35rem 0; text-decoration: none; border-bottom: 3px solid transparent; }
+nav a { white-space: nowrap; }
+@media (max-width: 30rem) { nav { flex-wrap: wrap; justify-content: flex-end; gap: 0 .9rem; font-size: 1.1rem; } }
 nav a:hover { border-color: var(--green); }
 nav a[aria-current] { border-color: var(--red); }
 
@@ -69,6 +71,13 @@ h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; fon
 .photo { height: auto; display: flex; align-items: center; justify-content: center; width: 100%; aspect-ratio: 4 / 5; object-fit: cover; background: var(--red); color: #fff; font-size: clamp(3rem, 11vw, 4.5rem); font-weight: 600; }
 @media (min-width: 52rem) { .people { grid-template-columns: repeat(4, 1fr); gap: 2.75rem 2rem; } }
 .page p { margin: 2rem 0 0; font-size: 1.7rem; max-width: 26em; }
+
+/* Rows of equal height; --r is each photo's width / height, so nothing is cropped. */
+.gallery { --row: 11rem; list-style: none; margin: 1.75rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.gallery li { flex: var(--r) 1 calc(var(--r) * var(--row)); max-width: calc(var(--r) * var(--row) * 1.6); }
+.gallery a, .gallery img { display: block; }
+.gallery img { width: 100%; height: auto; }
+@media (min-width: 52rem) { .gallery { --row: 19rem; gap: .9rem; } }
 
 .legal h1 { font-size: clamp(2.6rem, 11vw, 5rem); }
 .legal h2 { margin: 2.25rem 0 0; font-size: 1.7rem; font-weight: 600; line-height: 1.15; }
