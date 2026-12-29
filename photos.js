@@ -1,4 +1,4 @@
-// Photos page: even, full-width rows, and a large view that slides open under the tapped photo.
+// Events page: even, full-width rows, and a large view that slides open under the tapped photo.
 // Without this script the gallery still works, and each thumbnail links to its full-size file.
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 const galleries = [...document.querySelectorAll('.gallery')].map(list => ({

@@ -87,7 +87,7 @@ h1 { margin: 0; font-weight: 600; line-height: .92; letter-spacing: -.015em; fon
 @media (min-width: 52rem) { .people { grid-template-columns: repeat(4, 1fr); gap: 2.75rem 2rem; } }
 .page p { margin: 2rem 0 0; font-size: 1.7rem; max-width: 26em; }
 
-/* Events on the photos page fold open and closed */
+/* Sections on the events page fold open and closed */
 .event { interpolate-size: allow-keywords; border-top: 3px solid var(--ink); }
 h1 + .event { margin-top: 2.5rem; }
 .event summary { display: flex; align-items: center; gap: 1rem; padding: 1rem 0; cursor: pointer; list-style: none; }
@@ -96,6 +96,9 @@ h1 + .event { margin-top: 2.5rem; }
 .event summary span { margin-left: auto; white-space: nowrap; font-size: 1.2rem; }
 .event summary::after { content: ""; flex: none; width: .8rem; height: .8rem; margin: -.4rem .3rem 0 .2rem; border: solid var(--red); border-width: 0 4px 4px 0; transform: rotate(45deg); transition: transform .35s; }
 .event[open] summary::after { transform: translateY(.4rem) rotate(225deg); }
+.page .event p { margin: 0 0 1.75rem; font-size: 1.4rem; }
+.event summary::after { margin-left: auto; }
+.event summary:has(span)::after { margin-left: .2rem; }
 .event summary:hover h2 { text-decoration: underline; text-decoration-color: var(--green); text-decoration-thickness: 3px; text-underline-offset: .15em; }
 .event::details-content { height: 0; overflow: clip; transition: height .35s ease, content-visibility .35s allow-discrete; }
 .event[open]::details-content { height: auto; }
